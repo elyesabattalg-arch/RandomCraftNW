@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RandomCraftnwanerci | Resmi Web Sitesi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body { 
+            /* RESİMDEKİ DERİN MOR DUMANLI/SİSLİ ARKA PLAN EFEKTİ */
+            background-color: #0d0a14 !important;
+            background-image: radial-gradient(circle at 50% 35%, rgba(119, 44, 232, 0.18) 0%, rgba(13, 10, 20, 1) 60%) !important;
+            background-attachment: fixed;
+            color: #ffffff !important; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+        }
+
+        /* NAVBAR SİSTEMİ */
+        .navbar {
+            background: rgba(0, 0, 0, 0.85); 
+            backdrop-filter: blur(10px);
+            padding: 20px 40px; 
+            border-bottom: 3px solid #5d34a5;
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+            position: relative;
+            z-index: 999;
+            box-shadow: 0 4px 20px rgba(93, 52, 165, 0.4);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .nav-item { 
+            color: #00fbff !important; 
+            font-weight: bold; 
+            cursor: pointer !important; 
+            font-size: 14px; 
+            text-transform: uppercase; 
+            padding: 5px;
+            user-select: none;
+            transition: 0.3s;
+        }
+        .nav-item:hover { 
+            color: #ff00ff !important; 
+            text-shadow: 0 0 10px #ff00ff; 
+        }
+
+        .auth-right-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .giris-btn-sag {
+            background: rgba(93, 52, 165, 0.4) !important; 
+            color: #00fbff !important;
+            padding: 10px 25px; 
+            border-radius: 20px; 
+            font-weight: bold; 
+            cursor: pointer !important;
+            font-size: 13px; 
+            border: 2px solid #5d34a5 !important;
+            transition: 0.3s;
+        }
+        .giris-btn-sag:hover {
+            background: #5d34a5 !important;
+            color: white !important;
+            box-shadow: 0 0 15px #5d34a5;
+        }
+
+        .user-menu-box {
+            background: #141414;
+            border: 2px solid #5d34a5;
+            padding: 8px 20px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer !important;
+            font-weight: bold;
+            font-size: 14px;
+            box-shadow: 0 0 10px rgba(93, 52, 165, 0.5);
+        }
+
+        @keyframes rgb-text {
+            0% { color: #ff00ff; text-shadow: 0 0 10px #ff00ff; }
+            50% { color: #00fbff; text-shadow: 0 0 10px #00fbff; }
+            100% { color: #ff00ff; text-shadow: 0 0 10px #ff00ff; }
+        }
+        .rgb-efekt { animation: rgb-text 3s infinite linear; }
+
+        /* PANELLER */
+        .page-panel {
+            display: none;
+            width: 100%;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .anasayfa-container {
+            max-width: 800px; 
+            margin: 60px auto; 
+            padding: 40px; 
+            text-align: center;
+            background: rgba(13, 13, 13, 0.9); 
+            border: 2px solid #5d34a5; 
+            border-radius: 35px;
+            box-shadow: 0 0 30px rgba(93, 52, 165, 0.2);
+        }
+
+        .tanitim-yazi {
+            font-size: 18px; 
+            line-height: 1.8; 
+            color: #ddd; 
+            margin: 30px 0;
+        }
+
+        .kopyala-btn {
+            display: inline-block; 
+            padding: 16px 40px; 
+            font-size: 18px; 
+            font-weight: bold;
+            background: #111; 
+            border: 2px solid #ff00ff; 
+            border-radius: 20px;
+            cursor: pointer !important; 
+            color: white;
+            transition: 0.3s;
+        }
+        .kopyala-btn:hover { box-shadow: 0 0 20px #ff00ff; }
+
+        /* MODAL GİRİŞ VE UYGULAMA OKUMA */
+        .g-modal-arka-plan {
+            display: none; 
+            position: fixed; 
+            top: 0; left: 0; 
+            width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.95) !important; 
+            z-index: 99999 !important; 
+            align-items: center; 
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .g-modal-kutu {
+            background: #0d0a14 !important; 
+            border: 3px solid #5d34a5 !important;
+            padding: 40px; 
+            width: 380px; 
+            border-radius: 35px; 
+            text-align: center;
+            max-height: 90vh;
+            box-shadow: 0 0 40px rgba(93, 52, 165, 0.5);
+        }
+        
+        .g-modal-buyuk {
+            width: 700px;
+            padding: 30px;
+        }
+
+        input, select, textarea {
+            width: 95%; 
+            padding: 15px; 
+            margin: 12px 0; 
+            background: #111 !important;
+            border: 2px solid #333 !important; 
+            color: #00fbff !important; 
+            font-weight: bold;
+            border-radius: 20px; 
+            outline: none; 
+            text-align: center;
+            font-family: 'Segoe UI', sans-serif;
+            transition: 0.3s;
+        }
+        input:focus, textarea:focus { 
+            border-color: #5d34a5 !important; 
+            box-shadow: 0 0 10px #5d34a5; 
+        }
+        
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+            text-align: left;
+            padding: 15px 20px;
+        }
+
+        .btn-giris {
+            width: 100%; 
+            padding: 15px; 
+            background: #5d34a5 !important; 
+            color: white !important;
+            border: none; 
+            cursor: pointer !important; 
+            font-weight: bold; 
+            border-radius: 20px;
+            transition: 0.3s;
+        }
+        .btn-giris:hover {
+            background: #7a46d1 !important;
+            box-shadow: 0 0 15px #7a46d1;
+        }
+
+        /* --- FOTOĞRAFTAKİ ENFES MAĞAZA VE OVAL KART TASARIMI --- */
+        .market-header {
+            text-align: center;
+            margin: 30px 0 20px 0;
+        }
+        .market-header h1 {
+            color: #00fbff;
+            font-size: 40px;
+            text-shadow: 0 0 20px rgba(0, 251, 255, 0.5);
+            margin-bottom: 8px;
+            font-weight: 800;
+        }
+        .market-header p {
+            color: #bbb;
+            font-size: 16px;
+        }
+
+        #t-market-flex { 
+            display: flex; 
+            justify-content: center; 
+            flex-wrap: wrap; 
+            gap: 25px; 
+            padding: 30px 10px 60px 10px; 
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .item-card { 
+            background: linear-gradient(180deg, rgba(30, 20, 45, 0.85) 0%, rgba(13, 10, 20, 0.95) 100%);
+            border: 2px solid #5d34a5; /* Mor parlama çizgisi */
+            box-shadow: 0 0 20px rgba(170, 0, 255, 0.15), inset 0 0 15px rgba(170, 0, 255, 0.05);
+            padding: 30px 20px; 
+            width: 240px; /* Fotoğraftaki gibi uzun ince asil duruş */
+            min-height: 420px;
+            border-radius: 25px; /* Tam yuvarlatılmış köşeler */
+            text-align: center; 
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            transition: 0.3s all ease;
+        }
+        
+        .item-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 0 30px rgba(170, 0, 255, 0.5), inset 0 0 20px rgba(170, 0, 255, 0.2);
+            border-color: #d500ff;
+        }
+
+        /* Resimlerin arkasındaki efsanevi duman/neon efekt yuvarlağı */
+        .img-container {
+            position: relative;
+            width: 100%;
+            height: 110px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+        .img-container::before {
+            content: '';
+            position: absolute;
+            width: 90px;
+            height: 90px;
+            background: radial-gradient(circle, rgba(170, 0, 255, 0.35) 0%, transparent 70%);
+            z-index: 1;
+        }
+
+        .item-card img {
+            width: 85px;
+            height: 85px;
+            object-fit: contain;
+            position: relative;
+            z-index: 2;
+            filter: drop-shadow(0 0 12px rgba(170, 0, 255, 0.7));
+            transition: 0.3s;
+        }
+        .item-card:hover img {
+            transform: scale(1.15);
+        }
+
+        /* Emojili kartlar (VIP'ler) için dev ikon boyutu */
+        .emoji-icon {
+            font-size: 65px;
+            position: relative;
+            z-index: 2;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+            transition: 0.3s;
+        }
+        .item-card:hover .emoji-icon {
+            transform: scale(1.15);
+        }
+
+        .item-card h3 { 
+            margin: 5px 0; 
+            color: #00fbff; 
+            font-size: 22px;
+            font-weight: 800;
+            text-shadow: 0 0 10px rgba(0, 251, 255, 0.4);
+        }
+        
+        .desc { 
+            font-size: 13px; 
+            color: #cccccc; 
+            margin-bottom: 10px; 
+            min-height: 35px; 
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .fiyat-label { 
+            color: #00ff00; 
+            font-size: 24px; 
+            font-weight: 900; 
+            margin: 10px 0; 
+            text-shadow: 0 0 15px rgba(0, 255, 0, 0.3);
+        }
+
+        .item-card button { 
+            background: transparent; 
+            color: #a855f7; 
+            border: 2px solid #a855f7; 
+            padding: 12px 20px; 
+            border-radius: 25px; /* Fotoğraftaki gibi tam oval buton */
+            font-weight: 800; 
+            font-size: 14px;
+            cursor: pointer !important; 
+            width: 90%;
+            transition: 0.3s;
+        }
+        .item-card button:hover { 
+            background: #a855f7; 
+            color: white; 
+            box-shadow: 0 0 20px rgba(168, 85, 247, 0.5);
+            border-color: #c084fc;
+        }
+
+        /* DİĞER LİSTELER VE KUTULAR */
+        .list-container { background: rgba(13, 13, 13, 0.95); padding: 30px; border-radius: 30px; max-width: 650px; margin: 40px auto; border: 1px solid #5d34a5; box-shadow: 0 0 20px rgba(93, 52, 165, 0.2); }
+        .list-container-buyuk { max-width: 800px; }
+        .uyari-kutu { background: rgba(255, 166, 0, 0.1); border: 2px dashed orange; padding: 15px; border-radius: 20px; color: #ffcc00; text-align: left; margin-bottom: 15px; }
+        .iban-kutu { background: #111; border: 2px solid #5d34a5; padding: 20px; border-radius: 20px; text-align: center; }
+        
+        .depo-item { padding: 20px; margin-bottom: 15px; background: #080808; border-radius: 20px; border: 1px solid #222; }
+        .depo-not-beklemede { background: rgba(255, 166, 0, 0.1); border: 2px dashed orange; padding: 14px; border-radius: 15px; color: #ff9800; font-size: 12px; font-weight: bold; margin-top: 10px; text-align: center; }
+        .depo-not-onaylandi { background: rgba(0, 255, 0, 0.1); border: 2px dashed #00ff00; padding: 14px; border-radius: 15px; color: #00ff00; font-size: 12px; font-weight: bold; margin-top: 10px; text-align: center; }
+        
+        .btn-onayla { background: #3c8527; color: white; border: none; padding: 8px 15px; border-radius: 10px; cursor: pointer !important; font-weight: bold; }
+        .sifre-goz-btn { background: none; border: none; color: #00fbff; cursor: pointer !important; font-size: 16px; margin-left: 5px;}
+
+        .profil-bilgi-satir { background: #111; padding: 15px; border-radius: 15px; margin: 10px 0; display: flex; justify-content: space-between; align-items: center; border: 1px solid #222; }
+        
+        /* BAŞVURU FORMU STİLLERİ */
+        .q-label { text-align: left; display: block; color: #ff00ff; font-size: 14px; font-weight: bold; margin-top: 18px; margin-left: 2%; }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <div class="nav-links">
+            <span class="nav-item" onclick="tab('anasayfa')">ANA SAYFA</span>
+            <span class="nav-item" style="color: #ff00ff !important; text-shadow: 0 0 10px #ff00ff;" onclick="tab('market')">MAĞAZA</span>
+            <span class="nav-item" onclick="tab('yukle')">KREDİ YÜKLE</span>
+            <span class="nav-item" onclick="tab('sepet')">SEPETİM (<span id="s-sayi">0</span>)</span>
+            <span class="nav-item" onclick="tab('depo')">DEPOM</span>
+            <span class="nav-item" onclick="basvuruSayfasinaGit()" style="color: #ffeb3b !important;">BAŞVURU</span>
+            <span id="adm-link" class="nav-item" style="color: red; display: none;" onclick="tab('admin')">ADMİN PANELİ</span>
+        </div>
+         
+        <div class="auth-right-area">
+            <button id="giris-tetik-btn" class="giris-btn-sag" onclick="modalAc()">GİRİŞ YAP</button>
+            
+            <div id="user-info-area" class="user-menu-box" style="display: none;" onclick="tab('profil')">
+                <span>👤</span>
+                <span id="u-ad" style="color: #ff00ff;"></span>
+                <span style="color: #444;">|</span>
+                <span id="u-kredi" style="color: #00ff00;">0</span> <span style="color: #00ff00; font-size: 11px;">Kredi</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="t-anasayfa" class="page-panel">
+        <div class="anasayfa-container">
+            <h1 class="rgb-efekt" style="font-size: 45px; margin: 0; letter-spacing: 2px;">RANDOMCRAFTNWANERCİ</h1>
+            <p class="tanitim-yazi">
+                İşte Eğlencenin Tam Kaynağını buldun hazırsan başlayalım istersen pvp at base yağmala patlat savaşlara katıl ya da huzur için güzel bir base yapıp pembiş axolotllarını sevip huzur içinde yaşayabilirsin. Hangisini tercih edeceksin? Kendini kanıtlamak için aşağı tıkla.
+            </p>
+            <button class="kopyala-btn rgb-efekt" onclick="ipKopyala(this)">BURAYA TIKLA (IP KOPYALA)</button>
+        </div>
+    </div>
+
+    <div id="t-profil" class="page-panel">
+        <div class="list-container" style="border-color: #ff00ff;">
+            <h2 style="color: #ff00ff; text-align: center; margin-bottom: 25px;">👤 OYUNCU PROFİLİ</h2>
+            <div class="profil-bilgi-satir"><span style="color: #aaa;">Kullanıcı Adı:</span><span id="prof-nick" style="font-weight: bold; color: white;">-</span></div>
+            <div class="profil-bilgi-satir"><span style="color: #aaa;">Hesap Şifresi:</span><div><span id="prof-sifre" style="font-weight: bold; color: #00fbff;">••••••</span><button class="sifre-goz-btn" onclick="sifreToggle()">👁️</button></div></div>
+            <div class="profil-bilgi-satir"><span style="color: #aaa;">Sunucu Rütbesi:</span><span id="prof-rank" style="font-weight: bold;">-</span></div>
+            <div class="profil-bilgi-satir"><span style="color: #aaa;">Mevcut Kredi:</span><span id="prof-bakiye" style="font-weight: bold; color: #00ff00;">0 Kredi</span></div>
+        </div>
+    </div>
+
+    <div id="t-uyarisayfasi" class="page-panel">
+        <div class="list-container" style="border-color: red; text-align: center;">
+            <h1 style="color: #ff0000; font-size: 36px; margin: 0;">HOOP DUR!</h1>
+            <p style="font-size: 18px; color: #fff; margin: 25px 0; font-weight: bold;">Bu sayfayı açabilmek için önce giriş yapman lazım kanka!</p>
+            <button onclick="modalAc()" style="background: #00fbff; color: #000; font-weight: bold; padding: 15px 30px; border-radius: 15px; border: none; cursor: pointer !important; font-size: 16px;">BURAYA TIKLA VE GİRİŞ YAP</button>
+        </div>
+    </div>
+
+    <div id="t-basvuru" class="page-panel">
+        <div class="list-container list-container-buyuk">
+            <h2 style="color: #ffeb3b; text-align: center;">📝 Rehber Başvuru Formu</h2>
+            <p style="text-align: center; color: #aaa; font-size: 13px; margin-bottom: 20px;">Lütfen formu dikkatlice ve dürüst bir şekilde doldurun.</p>
+            
+            <div id="basvuru-form-alani"></div>
+            
+            <div class="uyari-kutu" style="border-color: red; color: #ff5555; text-align: center; margin-top: 20px;">
+                <b>Not:</b> Sahte Bilgi Verenler Kalıcı Olarak Ban Yemektedir!! Başarılar dilerim...
+            </div>
+
+            <button onclick="basvuruGonder()" style="background:#5d34a5; width:100%; padding:15px; border-radius:15px; color:white; border:none; font-weight:bold; cursor:pointer !important; margin-top:10px; font-size: 16px;">BAŞVURUYU GÖNDER</button>
+        </div>
+    </div>
+
+    <div id="t-market" class="page-panel" style="display: block;">
+        <div class="market-header">
+            <h1>RandomCraftnwanerci Mağazası</h1>
+            <p>Kredilerinizle sunucumuzda fark yaratın!</p>
+        </div>
+        <div id="t-market-flex">
+            
+            <div class="item-card">
+                <div class="img-container">
+                    <div class="emoji-icon">👑</div>
+                </div>
+                <h3 style="color: #ffeb3b; text-shadow: 0 0 10px rgba(255, 235, 59, 0.5);">VIP</h3>
+                <div class="desc">30 GÜN | GÜNDE 15K PARA</div>
+                <div class="fiyat-label">50 Kredi</div>
+                <button onclick="sepete('VIP', 50)">SEPETE EKLE</button>
+            </div>
+            
+            <div class="item-card">
+                <div class="img-container">
+                    <div class="emoji-icon">💎</div>
+                </div>
+                <h3 style="color: #00e5ff; text-shadow: 0 0 10px rgba(0, 229, 255, 0.5);">VIP+</h3>
+                <div class="desc">30 GÜN | GÜNLÜK 30K PARA</div>
+                <div class="fiyat-label">110 Kredi</div>
+                <button onclick="sepete('VIP+', 110)">SEPETE EKLE</button>
+            </div>
+
+            <div class="item-card">
+                <div class="img-container">
+                    <div class="emoji-icon">🌟</div>
+                </div>
+                <h3 style="color: #ff9800; text-shadow: 0 0 10px rgba(255, 152, 0, 0.5);">SVIP</h3>
+                <div class="desc">30 GÜN | ÖZEL KİT</div>
+                <div class="fiyat-label">150 Kredi</div>
+                <button onclick="sepete('SVIP', 150)">SEPETE EKLE</button>
+            </div>
+
+            <div class="item-card">
+                <div class="img-container">
+                    <div class="emoji-icon">🔥</div>
+                </div>
+                <h3 style="color: #ff5722; text-shadow: 0 0 10px rgba(255, 87, 34, 0.5);">SVIP+</h3>
+                <div class="desc">30 GÜN | EKSTRA ÖZEL KİT</div>
+                <div class="fiyat-label">200 Kredi</div>
+                <button onclick="sepete('SVIP+', 200)">SEPETE EKLE</button>
+            </div>
+
+            <div class="item-card">
+                <div class="img-container">
+                    <div class="emoji-icon">⚡</div>
+                </div>
+                <h3 style="color: #9c27b0; text-shadow: 0 0 10px rgba(156, 39, 176, 0.5);">UVIP</h3>
+                <div class="desc">30 GÜN | ULTRA AYRICALIK</div>
+                <div class="fiyat-label">225 Kredi</div>
+                <button onclick="sepete('UVIP', 225)">SEPETE EKLE</button>
+            </div>
+
+            <div class="item-card">
+                <div class="img-container">
+                    <div class="emoji-icon">🌌</div>
+                </div>
+                <h3 style="color: #673ab7; text-shadow: 0 0 10px rgba(103, 58, 183, 0.5);">UVIP+</h3>
+                <div class="desc">30 GÜN | SUNUCU KRALI</div>
+                <div class="fiyat-label">250 Kredi</div>
+                <button onclick="sepete('UVIP+', 250)">SEPETE EKLE</button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- DİKKAT: SADECE BU KISIM DEĞİŞTİ, İSTEDİĞİN GİBİ YAPILDI -->
+    <div id="t-yukle" class="page-panel">
+        <div class="list-container">
+            <h2 style="color: #ffeb3b; text-align: center;">💰 KREDİ YÜKLEME</h2>
+            <div class="uyari-kutu" style="border-color: #00fbff; color: #00fbff;">
+                <b>YÜKLEME TAKTİĞİ:</b> Aşağıdaki butona tıkladığınızda Shopier ödeme sayfasına yönlendirileceksiniz. Orada <b>"Adet" (Miktar)</b> yazan kısma kaç kredi yüklemek istiyorsanız o sayıyı yazın (Örn: 40 Kredi için Adet kısmına 40 yazın) Uyarı:açıklamaya lütfen SİTE adınızı giriniz aksi takdirde paranız size ulaşmıcak ayrıca krediniz hemen gelmez 2-3 saat arasında gelir yetkililere bildirirseniz hemen gelir.
+            </div>
+            
+            <div style="text-align: center; margin-top: 25px;">
+                <!-- https://www.shopier.com/RandomCrafNW/47590341 -->
+                <button onclick="window.open('https://www.shopier.com/RandomCrafNW/47590341', '_blank')" style="background: #5d34a5; width: 100%; padding: 18px; border-radius: 20px; color: white; border: 2px solid #ff00ff; font-weight: bold; cursor: pointer !important; font-size: 18px; box-shadow: 0 0 15px rgba(170, 0, 255, 0.4); transition: 0.3s;">
+                    💳 Kredi Yüklemek İçin Tıkla
+                </button>
+            </div>
+        </div>
+    </div>
+    <!-- DİKKAT BİTTİ -->
+
+    <div id="t-sepet" class="page-panel">
+        <div class="list-container">
+            <h2>Sepetim</h2><div id="s-liste">Boş.</div><hr style="border:0; border-top:1px solid #222; margin: 20px 0;">
+            <h3>Toplam: <span id="s-toplam">0</span> Kredi</h3>
+            <button onclick="satinAl()" style="background:#3c8527; width:100%; padding:15px; border-radius:15px; color:white; border:none; font-weight:bold; cursor:pointer !important;">ÖDEMEYİ TAMAMLA</button>
+        </div>
+    </div>
+
+    <div id="t-depo" class="page-panel">
+        <div class="list-container">
+            <h2>📦 Depom</h2>
+            <hr style="border:0; border-top:1px solid #222; margin: 20px 0;">
+            <div id="d-liste">Deponuz boş.</div>
+        </div>
+    </div>
+
+    <div id="t-admin" class="page-panel">
+        <div class="list-container list-container-buyuk" style="border-color: red;">
+            <h2 style="color: red; text-align: center;">⚙️ ADMİN PANELİ</h2>
+            
+            <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+                <div style="flex: 1; border: 2px solid #222; padding: 20px; border-radius: 15px;">
+                    <h4 style="color: #00fbff; margin-bottom: 5px;">Kredi Yükle</h4>
+                    <input type="text" id="adm-nick" placeholder="Oyuncu Nick">
+                    <input type="number" id="adm-miktar" placeholder="Miktar">
+                    <button class="btn-giris" style="background: red;" onclick="adminKrediVer()">Kredi Ekle</button>
+                </div>
+                <div style="flex: 1; border: 2px solid #222; padding: 20px; border-radius: 15px;">
+                    <h4 style="color: #ff00ff; margin-bottom: 5px;">Rütbe (Rank) Yönetimi</h4>
+                    <input type="text" id="adm-rank-nick" placeholder="Oyuncu Nick">
+                    <select id="adm-rank-secim">
+                        <option value="&2&l OYUNCU">OYUNCU (&2&l)</option>
+                        <option value="&2&l REHBER">REHBER (&2&l)</option>
+                        <option value="&2&l D.REHBER">D.REHBER (&2&l)</option>
+                        <option value="&e&l VIP">VIP (&e&l)</option>
+                        <option value="&b&l VIP+">VIP+ (&b&l)</option>
+                        <option value="&6&l SVIP">SVIP (&6&l)</option>
+                        <option value="&c&l SVIP+">SVIP+ (&c&l)</option>
+                        <option value="&5&l UVIP">UVIP (&5&l)</option>
+                        <option value="&d&l UVIP+">UVIP+ (&d&l)</option>
+                        <option value="&4&l KURUCU">KURUCU (&4&l)</option>
+                        <option value="&c&l ADMIN">ADMIN (&c&l)</option>
+                    </select>
+                    <button class="btn-giris" style="background: #4a148c;" onclick="adminRankVer()">Rütbe Değiştir</button>
+                </div>
+            </div>
+
+            <div style="margin-top: 20px; border: 2px solid #222; padding: 20px; border-radius: 15px;">
+                <h4 style="color: #ffcc00; margin-bottom: 5px;">📦 Bekleyen Depo Teslimatları</h4>
+                <div id="adm-onay-listesi" style="font-size:13px; color:#ccc;">Yükleme talebi yok.</div>
+            </div>
+
+            <div style="margin-top: 20px; border: 2px solid #222; padding: 20px; border-radius: 15px;">
+                <h4 style="color: #ffeb3b; margin-bottom: 5px;">📝 Rehber Başvuruları</h4>
+                <div id="adm-basvuru-listesi" style="font-size:13px; color:#ccc;">Bekleyen başvuru yok.</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="auth-modal" class="g-modal-arka-plan">
+        <div class="g-modal-kutu">
+            <h2 style="color: #ff00ff; margin: 0; font-size: 28px;">RandomCraftnwanerci</h2>
+            <p style="color: #aaa; font-size: 12px; margin-bottom: 20px;">Minecraft Oyuncu Adınızı ve Şifrenizi Yazın</p>
+            <input type="text" id="username" placeholder="Minecraft Nickini Yaz">
+            <input type="password" id="password" placeholder="Şifreni Yaz">
+            <button class="btn-giris" onclick="girisYap()">SİTEYE GİRİŞ YAP</button>
+            <p style="color: red; font-size: 12px; cursor: pointer; margin-top: 15px; font-weight: bold;" onclick="modalKapat()">[ KAPAT ]</p>
+        </div>
+    </div>
+
+    <div id="app-modal" class="g-modal-arka-plan">
+        <div class="g-modal-kutu g-modal-buyuk">
+            <div id="app-modal-content"></div>
+            <p style="color: red; font-size: 12px; cursor: pointer; margin-top: 15px; font-weight: bold;" onclick="document.getElementById('app-modal').style.display='none'">[ KAPAT ]</p>
+        </div>
+    </div>
+
+    <script>
+        let currentUser = null;
+        let cart = [];
+        let targetTab = 'market';
+        let sifreGizli = true;
+        const admins = ["elyesa211", "ahlelele", "hakki31"];
+
+        const appQuestions = [
+            "Yaşınız nedir? (en az 13)",
+            "Sunucuda kaç zamandır oynuyorsunuz? (en az 1 hafta olmalı)",
+            "Bize biraz kendinizden bahseder misiniz?",
+            "Neden Rehber olmak istiyorsunuz?",
+            "Neden sizi almalıyız?",
+            "Bir kavga çıksa A kişisi B kişisini ez(kışkırtıcı) dedi B kişisi de ona alevi küfür etti ne yaparsınız?",
+            "DDK nedir? açıklayınız.",
+            "ADK nedir? açıklayınız.",
+            "MDK nedir? açıklayınız.",
+            "mute atmada kullanılan H D M Y MO kelimeleri ne anlama gelir?",
+            "Hiç bir sunucuda Rehber oldunuz mu/olduysanız Hangi sunucu?",
+            "Neden bizi seçtiniz?",
+            "Tiktok kullanıcı adınız nedir (zorunlu)",
+            "Kaç yıldır minecraft oynuyorsunuz?",
+            "Günde kaç saat aktif olabilirsiniz hafta içi ve hafta sonları olarak 2 ye ayırınız?",
+            "Rehber Genel komutlarını Biliyor musunuz?",
+            "Rehber olduktan sonra Rehber+ ve Rehber++ olmayı düşünüyor musunuz?",
+            "Daha önceden mutelendiniz mi bu serverde?",
+            "Daha önceden banlandınız mı bu Serverde?",
+            "Size neden güvenmeliyiz?",
+            "Birisi chatta ilk kez küfür etti naparsınız?",
+            "Birisi chatta 2. kez küfür etti naparsınız?",
+            "Birisi chatta 3. kez küfür etti naparsınız?",
+            "Birisi yetkili sürekli etiketleyip rahatsız ediyor naparsınız?",
+            "Birisi size msg den sürekli rahatsız ediyor ne yaparsınız?",
+            "Whatsapp Numaran nedir?",
+            "Cihazın nedir pc/mobil?"
+        ];
+
+        if(!localStorage.getItem('rc_users_super_v4')) {
+            localStorage.setItem('rc_users_super_v4', JSON.stringify({}));
+        }
+        if(!localStorage.getItem('rc_applications_v1')) {
+            localStorage.setItem('rc_applications_v1', JSON.stringify([]));
+        }
+
+        window.onload = function() {
+            sorulariOlustur();
+            tab('market'); /* Varsayılan olarak Mağaza'dan başlasın */
+        };
+
+        function sorulariOlustur() {
+            let html = "";
+            appQuestions.forEach((q, i) => {
+                html += `<label class="q-label">${i+1}. ${q}</label>`;
+                if([2,3,4,5,11,19,20,21,22,23,24].includes(i)) {
+                    html += `<textarea id="q_${i}" placeholder="Cevabınız..."></textarea>`;
+                } else {
+                    html += `<input type="text" id="q_${i}" placeholder="Cevabınız...">`;
+                }
+            });
+            document.getElementById('basvuru-form-alani').innerHTML = html;
+        }
+
+        function gizleTumSayfalar() {
+            document.getElementById('t-anasayfa').style.display = 'none';
+            document.getElementById('t-market').style.display = 'none';
+            document.getElementById('t-yukle').style.display = 'none';
+            document.getElementById('t-sepet').style.display = 'none';
+            document.getElementById('t-depo').style.display = 'none';
+            document.getElementById('t-profil').style.display = 'none';
+            document.getElementById('t-admin').style.display = 'none';
+            document.getElementById('t-basvuru').style.display = 'none';
+            document.getElementById('t-uyarisayfasi').style.display = 'none';
+        }
+
+        function tab(id) {
+            if(['market', 'sepet', 'depo', 'profil', 'basvuru'].includes(id) && !currentUser){
+                targetTab = id;
+                gizleTumSayfalar();
+                document.getElementById('t-uyarisayfasi').style.display = 'block';
+                return;
+            }
+
+            if(id === 'admin' && (!currentUser || !admins.includes(currentUser.toLowerCase()))){
+                alert("Bu sayfaya erişim yetkiniz yok!");
+                return;
+            }
+
+            gizleTumSayfalar();
+            let aktifPanel = document.getElementById('t-' + id);
+            if(aktifPanel) aktifPanel.style.display = 'block';
+
+            if(id === 'profil' || id === 'depo' || id === 'admin') uiGuncelle();
+        }
+
+        function basvuruSayfasinaGit() {
+            if(!currentUser) {
+                tab('basvuru');
+                return;
+            }
+            let db = JSON.parse(localStorage.getItem('rc_users_super_v4')) || {};
+            let user = db[currentUser];
+            let now = Date.now();
+            let birHafta = 7 * 24 * 60 * 60 * 1000;
+
+            tab('basvuru');
+        }
+
+        function basvuruGonder() {
+            let answers = [];
+            for(let i=0; i<appQuestions.length; i++) {
+                let val = document.getElementById(`q_${i}`).value.trim();
+                if(!val) { alert("Lütfen tüm soruları doldurun!"); return; }
+                answers.push(val);
+            }
+
+            let apps = JSON.parse(localStorage.getItem('rc_applications_v1')) || [];
+            apps.push({
+                username: currentUser,
+                answers: answers,
+                time: Date.now(),
+                status: 'Bekliyor'
+            });
+            localStorage.setItem('rc_applications_v1', JSON.stringify(apps));
+
+            let db = JSON.parse(localStorage.getItem('rc_users_super_v4')) || {};
+            db[currentUser].sonBasvuruZamani = Date.now();
+            localStorage.setItem('rc_users_super_v4', JSON.stringify(db));
+
+            for(let i=0; i<appQuestions.length; i++) { document.getElementById(`q_${i}`).value = ""; }
+
+            alert("Başvurunuz başarıyla gönderildi! Lütfen yetkililerin incelemesini bekleyin.");
+            tab('anasayfa');
+        }
+
+        function modalAc() { document.getElementById('auth-modal').style.display = 'flex'; }
+        function modalKapat() { document.getElementById('auth-modal').style.display = 'none'; }
+
+        function girisYap() {
+            let nick = document.getElementById('username').value.trim();
+            let sifre = document.getElementById('password').value.trim();
+
+            if(!nick || !sifre){ alert("Lütfen tüm alanları doldurun!"); return; }
+
+            let db = JSON.parse(localStorage.getItem('rc_users_super_v4')) || {};
+            let key = nick.toLowerCase();
+
+            if(!db[key]) {
+                db[key] = { username: nick, password: sifre, bakiye: 0, rank: "&2&l OYUNCU", depo: [] };
+                localStorage.setItem('rc_users_super_v4', JSON.stringify(db));
+            } else {
+                if(db[key].password !== sifre) { alert("Hatalı şifre girdiniz!"); return; }
+            }
+
+            currentUser = key;
+            sifreGizli = true; 
+            modalKapat();
+            uiGuncelle();
+            tab(targetTab || 'market');
+            targetTab = 'market'; 
+        }
+
+        function uiGuncelle() {
+            if(!currentUser) return;
+            let db = JSON.parse(localStorage.getItem('rc_users_super_v4')) || {};
+            let user = db[currentUser];
+            if(!user) return;
+
+            document.getElementById('giris-tetik-btn').style.display = 'none';
+            document.getElementById('user-info-area').style.display = 'flex';
+            document.getElementById('u-ad').innerText = user.username;
+            document.getElementById('u-kredi').innerText = user.bakiye;
+
+            if(document.getElementById('prof-nick')) {
+                document.getElementById('prof-nick').innerText = user.username;
+                document.getElementById('prof-sifre').innerText = sifreGizli ? "••••••" : user.password;
+                document.getElementById('prof-bakiye').innerText = user.bakiye + " Kredi";
+                let hamRank = user.rank || "&2&l OYUNCU";
+                document.getElementById('prof-rank').innerText = hamRank.replace(/&[0-9a-fk-or]/g, '').trim(); 
+            }
+
+            if(admins.includes(currentUser.toLowerCase())){
+                document.getElementById('adm-link').style.display = 'inline';
+                adminOnayListele();
+                adminBasvuruListele();
+            } else {
+                document.getElementById('adm-link').style.display = 'none';
+            }
+
+            sepetListele();
+            depoListele();
+        }
+
+        function sifreToggle() {
+            let db = JSON.parse(localStorage.getItem('rc_users_super_v4')) || {};
+            let user = db[currentUser];
+            if(user) {
+                sifreGizli = !sifreGizli;
+                document.getElementById('prof-sifre').innerText = sifreGizli ? "••••••" : user.password;
+            }
+        }
+
+        function sepete(ad, fiyat) {
+            cart.push({ad: ad, fiyat: fiyat});
+            document.getElementById('s-sayi').innerText = cart.length;
+            sepetListele();
+            alert(ad + " sepete eklendi!");
+        }
+
+        function sepetListele() {
+            let container = document.getElementById('s-liste');
+            let toplamEleman = document.getElementById('s-toplam');
+            if(!container) return;
+            if(cart.length === 0){ container.innerHTML = "Boş."; toplamEleman.innerText = "0"; return; }
+
+            let html = ""; let toplam = 0;
+            cart.forEach((item, index) => {
+                html += `<div style="display:flex; justify-content:space-between; margin-bottom:10px; background:#111; padding:10px; border-radius:10px;">
+                    <span>${item.ad}</span>
+                    <span style="color:#00ff00; font-weight:bold;">${item.fiyat} Kredi <button onclick="sepettenCikar(${index})" style="background:red; border:none; color:white; cursor:pointer; margin-left:10px; border-radius:5px; padding: 2px 6px;">X</button></span>
+                </div>`;
+                toplam += item.fiyat;
+            });
+            container.innerHTML = html; toplamEleman.innerText = toplam;
+        }
+
+        function sepettenCikar(index) {
+            cart.splice(index, 1);
+            document.getElementById('s-sayi').innerText = cart.length;
+            sepetListele();
+        }
+
+        function satinAl() {
+            if(cart.length === 0) return;
+            let db = JSON.parse(localStorage.getItem('rc_users_super_v4')) || {};
+            let user = db[currentUser];
+            if(!user) return;
+            let toplam = cart.reduce((a, b) => a + b.fiyat, 0);
+
+            if(user.bakiye < toplam) { alert("Yetersiz bakiye!"); return; }
+
+            let simdikiZaman = new Date();
+            let tarihSaatMetni = simdikiZaman.toLocaleDateString('tr-TR') + " - " + simdikiZaman.toLocaleTimeString('tr-TR', {hour: '2-digit', minute:'2-digit'});
+
+            user.bakiye -= toplam;
+            if(!user.depo) user.depo = [];
+            cart.forEach(item => {
+                user.depo.push({ item: item.ad, tarih: tarihSaatMetni, durum: "Beklemede" });
+            });
+
+            db[currentUser] = user;
+            localStorage.setItem('rc_users_super_v4', JSON.stringify(db));
+            cart = []; document.getElementById('s-sayi').innerText = "0";
+            uiGuncelle(); tab('depo'); alert("Satın alma başarılı!");
+        }
+
+        function depoListele() {
+            let container = document.getElementById('d-liste');
+            if(!container || !currentUser) return;
+            let db = JSON.parse(localStorage.getItem('rc_users_super_v4')) || {};
+            let user = db[currentUser];
+
+            if(!user.depo || user.depo.length === 0) {
+                container.innerHTML = `<span style="color:#aaa;">Deponuz boş, henüz bir ürün satın almadınız.</span>`; return;
+            }
+
+            let html = "";
+            user.depo.forEach(d => {
+                let sinif = d.durum === "Beklemede" ? "depo-not-beklemede" : "depo-not-onaylandi";
+                let durumMetni = d.durum === "Beklemede" 
+                    ? "Ürününüzün onaylanması için tarih, saat ve bu yazının aynı anda gözüktüğü kaliteli bir SS gerekir. Lütfen SS alıp yetkililere bildiriniz." 
+                    : "Harika! Ürününüz onaylandı. Şimdi yine tarih, saat ve bu yazı gözükecek şekilde SS alıp yetkililere bildiriniz.";
+                
+                html += `<div class="depo-item">
+                    <div style="display:flex; justify-content:space-between; font-weight:bold;">
+                        <span>📦 ${d.item}</span><span style="color:${d.durum==='Beklemede'?'orange':'#00ff00'}">${d.durum}</span>
+                    </div>
+                    <div style="font-size:11px; color:#888; margin-top:5px; font-weight: bold;">Tarih/Saat: ${d.tarih}</div>
+                    <div class="${sinif}">${durumMetni}</div>
+                </div>`;
+            });
+            container.innerHTML = html;
+        }
+
+        function adminKrediVer() {
+            let nick = document.getElementById('adm-nick').value.trim();
+            let miktar = parseInt(document.getElementById('adm-miktar').value);
+            if(!nick || isNaN(miktar)) return;
+            let db = JSON.parse(localStorage.getItem('rc_users_super_v4')) || {};
+            let key = nick.toLowerCase();
+            if(!db[key]) { alert("Oyuncu yok!"); return; }
+
+            db[key].bakiye += miktar;
+            localStorage.setItem('rc_users_super_v4', JSON.stringify(db));
+            uiGuncelle(); alert("Kredi verildi.");
+        }
+
+        function adminRankVer() {
+            let nick = document.getElementById('adm-rank-nick').value.trim();
+            let yeniRank = document.getElementById('adm-rank-secim').value;
+            if(!nick) return;
+            let db = JSON.parse(localStorage.getItem('rc_users_super_v4')) || {};
+            let key = nick.toLowerCase();
+            if(!db[key]) { alert("Oyuncu yok!"); return; }
+
+            db[key].rank = yeniRank;
+            localStorage.setItem('rc_users_super_v4', JSON.stringify(db));
+            uiGuncelle(); alert("Rütbe değiştirildi.");
+        }
+
+        function adminOnayListele() {
+            let container = document.getElementById('adm-onay-listesi');
+            if(!container) return;
+            let db = JSON.parse(localStorage.getItem('rc_users_super_v4')) || {};
+            let html = ""; let sayac = 0;
+
+            for(let key in db) {
+                let user = db[key];
+                if(user.depo) {
+                    user.depo.forEach((item, index) => {
+                        if(item.durum === "Beklemede") {
+                            sayac++;
+                            html += `<div style="background:#111; padding:15px; margin-top:8px; border-radius:15px;">
+                                Oyuncu: <b>${user.username}</b> | Ürün: <span style="color:#00fbff;">${item.item}</span><br>
+                                <button class="btn-onayla" style="margin-top:5px;" onclick="adminUrunOnayla('${key}', ${index})">Teslim Edildi</button>
+                            </div>`;
+                        }
+                    });
+                }
+            }
+            container.innerHTML = sayac === 0 ? "Bekleyen teslimat işlemi yok." : html;
+        }
+
+        function adminUrunOnayla(userKey, itemIndex) {
+            let db = JSON.parse(localStorage.getItem('rc_users_super_v4')) || {};
+            if(db[userKey] && db[userKey].depo[itemIndex]) {
+                let simdikiZaman = new Date();
+                db[userKey].depo[itemIndex].durum = "Onaylandı";
+                db[userKey].depo[itemIndex].tarih = simdikiZaman.toLocaleDateString('tr-TR') + " - " + simdikiZaman.toLocaleTimeString('tr-TR', {hour: '2-digit', minute:'2-digit'});
+                localStorage.setItem('rc_users_super_v4', JSON.stringify(db));
+                uiGuncelle(); alert("Ürün onaylandı!");
+            }
+        }
+        
+        function adminBasvuruListele() {
+            let container = document.getElementById('adm-basvuru-listesi');
+            if(!container) return;
+            let apps = JSON.parse(localStorage.getItem('rc_applications_v1')) || [];
+            let beklemede = apps.filter(a => a.status === 'Bekliyor');
+            if(beklemede.length === 0) { container.innerHTML = "Bekleyen başvuru yok."; return; }
+
+            let html = "";
+            apps.forEach((app, index) => {
+                if(app.status === 'Bekliyor') {
+                    let tarihStr = new Date(app.time).toLocaleDateString('tr-TR');
+                    html += `<div style="background:#111; padding:15px; margin-top:8px; border-radius:15px; display:flex; justify-content:space-between; align-items:center;">
+                        <div><b>${app.username}</b> <span style="font-size:11px; color:#888;">(${tarihStr})</span></div>
+                        <button class="btn-giris" style="width:auto; padding:8px 15px; font-size:12px; margin:0;" onclick="adminBasvuruOku(${index})">Oku & Karar Ver</button>
+                    </div>`;
+                }
+            });
+            container.innerHTML = html;
+        }
+
+        function adminBasvuruOku(index) {
+            let apps = JSON.parse(localStorage.getItem('rc_applications_v1')) || [];
+            let app = apps[index];
+            if(!app) return;
+
+            let content = `<h3 style="color:#00fbff; margin-bottom:15px; text-align:left;">👤 ${app.username} - Rehber Başvurusu</h3>`;
+            content += `<div style="text-align:left; max-height:500px; overflow-y:auto; padding-right:10px; margin-bottom:20px;">`;
+            app.answers.forEach((ans, i) => {
+                content += `<div style="margin-bottom:15px; background:#111; padding:10px; border-radius:10px; border:1px solid #333;">
+                    <div style="color:#ffcc00; font-size:12px; margin-bottom:5px;">${i+1}. ${appQuestions[i]}</div>
+                    <div style="color:#fff; font-size:14px; white-space:pre-wrap;">${ans}</div>
+                </div>`;
+            });
+            content += `</div>`;
+            content += `<div style="display:flex; gap:10px;">
+                <button class="btn-giris" style="background:#2ecc71;" onclick="adminBasvuruSonuc(${index}, 'Onaylandı')">KABUL ET</button>
+                <button class="btn-giris" style="background:#e74c3c;" onclick="adminBasvuruSonuc(${index}, 'Reddedildi')">REDDET</button>
+            </div>`;
+
+            document.getElementById('app-modal-content').innerHTML = content;
+            document.getElementById('app-modal').style.display = 'flex';
+        }
+
+        function adminBasvuruSonuc(index, sonuc) {
+            let apps = JSON.parse(localStorage.getItem('rc_applications_v1')) || [];
+            if(apps[index]) {
+                apps[index].status = sonuc;
+                localStorage.setItem('rc_applications_v1', JSON.stringify(apps));
+                document.getElementById('app-modal').style.display = 'none';
+                uiGuncelle();
+                alert(`Başvuru başarıyla ${sonuc} olarak işaretlendi.`);
+            }
+        }
+
+        function ipKopyala(btn) {
+            navigator.clipboard.writeText("RandomCraftnwanerci.aternos.me");
+            let eskiYazi = btn.innerText;
+            btn.innerText = "IP KOPYALANDI!";
+            setTimeout(() => { btn.innerText = eskiYazi; }, 2000);
+        }
+    </script>
+</body>
+</html>
